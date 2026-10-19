@@ -144,7 +144,9 @@
         align-items: center;
         gap: 0.625rem;
       }
-      /* Marca de categoría: cuadrado liso (juegos, utilidades) o discontinuo (otras webs). */
+      /* Marca de categoría: cuadrado liso (juegos, utilidades) o discontinuo (otras webs).
+         Las lisas llevan además un borde de su mismo color: en forced-colors el fondo se
+         pinta con Canvas y desaparece, mientras que el borde pasa a CanvasText. */
       .mark {
         flex: none;
         width: 14px;
@@ -152,9 +154,11 @@
       }
       .mark-games {
         background: var(--mark-games);
+        border: 1.5px solid var(--mark-games);
       }
       .mark-tools {
         background: var(--mark-tools);
+        border: 1.5px solid var(--mark-tools);
       }
       .mark-ext {
         border: 1.5px dashed var(--text);
@@ -179,12 +183,12 @@
         color: var(--text-dim);
       }
       /* Filete hasta el borde; con mínimo de 2rem para que no desaparezca si el rótulo
-         se parte en dos líneas (móvil). */
+         se parte en dos líneas (móvil). Es un borde y no un fondo para que siga
+         viéndose en forced-colors. */
       .plate h2::after {
         content: '';
         flex: 1 0 2rem;
-        height: 1px;
-        background: var(--line-soft);
+        border-top: 1px solid var(--line-soft);
       }
       /* Captura de la herramienta: el borde va en el marco y no en la img, para que
          su caja de contenido conserve la proporción real (width/height del HTML). */
