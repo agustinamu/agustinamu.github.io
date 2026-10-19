@@ -430,13 +430,21 @@
           width: 8rem;
         }
       }
+      /* El antetítulo va unido con &nbsp; para que el guion de cierre no quede solo, y a
+         0.2em mide 297px: no cabe en los 288px de contenido a 320px. Por debajo de 340px
+         se aprieta al mínimo de los rótulos (0.12em, 271px). En em, como el texto. */
+      @media (max-width: 21.25em) {
+        .sub {
+          letter-spacing: 0.12em;
+        }
+      }
     </style>
   </head>
   <body>
     <main>
       <header class="masthead">
         <div class="brand">
-          <p class="sub">— ekain.amutxastegi.com —</p>
+          <p class="sub">—&nbsp;ekain.amutxastegi.com&nbsp;—</p>
           <h1>Ekain <span class="accent">juegos y utilidades</span></h1>
         </div>
         <!-- La leyenda solo explica las marcas, que son aria-hidden; la categoría de cada
