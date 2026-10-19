@@ -11,18 +11,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Instrument+Serif:ital@1&amp;display=swap"
       rel="stylesheet"
     />
     <style>
-      /* Paleta canónica del portal (guía de estilo, repo privado ekain-docs): las herramientas la replican. */
+      /* Estilo «pizarra cartográfica» (docs/guia-estilo.md): tokens por rol, mismos
+         nombres y valores en los cuatro repos; aquí solo los que usa la portada. */
       :root {
-        --ink: #0b131c;
-        --ink-2: #101b27;
-        --brass: #d2a14c;
-        --brass-soft: #8a6f3d;
-        --paper: #ece5d3;
-        --paper-dim: #9a937f;
+        color-scheme: dark;
+        --bg: #1e2925; /* fondo de página */
+        --surface: #2a3732; /* tarjetas y paneles */
+        --text: #f1efe6; /* 13,0:1 sobre bg · 10,8:1 sobre surface */
+        --text-dim: #b7bdb3; /* 7,8 · 6,5 */
+        --line: #b7bdb3; /* bordes en reposo */
+        --line-soft: rgba(241, 239, 230, 0.25); /* separadores internos */
+        --accent: #e8866b; /* 5,8 · 4,8 */
+        --accent-rgb: 232, 134, 107;
+        --ok: #8cc08a;
+        --sky: #9fd0e8;
+        --sans: 'Archivo', system-ui, sans-serif;
+        --serif: 'Instrument Serif', Georgia, serif;
+        /* Locales: colores de categoría de la leyenda. Utilidades reutiliza el
+           valor de --ok (5,9:1 sobre surface) como en la referencia de diseño. */
+        --mark-games: var(--accent);
+        --mark-tools: var(--ok);
       }
       * {
         box-sizing: border-box;
@@ -30,141 +42,520 @@
       body {
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(ellipse at 50% -20%, rgba(210, 161, 76, 0.08), transparent 60%), var(--ink);
-        color: var(--paper);
-        font-family: 'IBM Plex Mono', monospace;
-        padding: 4rem 1.5rem 3rem;
+        padding: 4rem 1.5rem 6rem;
+        background-color: var(--bg);
+        /* Cuadrícula de meridianos (portada y hubs). */
+        background-image:
+          linear-gradient(rgba(241, 239, 230, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(241, 239, 230, 0.06) 1px, transparent 1px);
+        background-size: 96px 96px;
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.5;
       }
       main {
+        max-width: 68.75rem;
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        width: 100%;
+        gap: 4rem;
       }
-      h1 {
-        margin: 0;
-        font-family: 'Fraunces', Georgia, serif;
-        font-weight: 500;
-        font-size: 2.6rem;
-        letter-spacing: 0.02em;
+      a {
+        color: inherit;
+        text-decoration: none;
       }
-      h1 .accent {
-        font-style: italic;
-        font-weight: 300;
-        color: var(--brass);
-      }
-      .sub {
-        margin: 0.4rem 0 3rem;
-        font-size: 0.68rem;
-        letter-spacing: 0.34em;
-        text-transform: uppercase;
-        color: var(--paper-dim);
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
       ul {
         list-style: none;
         margin: 0;
         padding: 0;
+      }
+
+      /* —— Cabecera: marca y leyenda —— */
+      .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 2rem;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .sub {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        font-stretch: 112%;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(4rem, 14vw, 7.5rem);
+        font-weight: 900;
+        font-stretch: 125%;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+      }
+      h1 .accent {
+        display: block;
+        margin-top: 0.25rem;
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        font-stretch: normal;
+        font-size: 2.25rem;
+        line-height: 1.2;
+        letter-spacing: 0;
+        color: var(--accent);
+      }
+      .legend {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        padding: 1.125rem 1.375rem;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        font-size: 0.875rem;
+      }
+      .legend-title {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        font-stretch: 112%;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      .legend ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+      .legend li {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+      }
+      /* Marca de categoría: cuadrado liso (juegos, utilidades) o discontinuo (otras webs). */
+      .mark {
+        flex: none;
+        width: 14px;
+        height: 14px;
+      }
+      .mark-games {
+        background: var(--mark-games);
+      }
+      .mark-tools {
+        background: var(--mark-tools);
+      }
+      .mark-ext {
+        border: 1.5px dashed var(--text);
+      }
+
+      /* —— Láminas —— */
+      .plate {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .plate h2 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        font-stretch: 115%;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      /* Filete hasta el borde; con mínimo de 2rem para que no desaparezca si el rótulo
+         se parte en dos líneas (móvil). */
+      .plate h2::after {
+        content: '';
+        flex: 1 0 2rem;
+        height: 1px;
+        background: var(--line-soft);
+      }
+      /* Captura de la herramienta: el borde va en el marco y no en la img, para que
+         su caja de contenido conserve la proporción real (width/height del HTML). */
+      .shot {
+        display: block;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .shot img {
+        display: block;
         width: 100%;
-        max-width: 34rem;
+        height: auto;
+      }
+
+      /* Lámina I: juego destacado con sus subpáginas en pastillas. */
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+      }
+      .feature-body {
         display: flex;
         flex-direction: column;
         gap: 1rem;
+        padding: 2.25rem 2.25rem 2rem;
       }
-      a.card {
-        display: block;
-        padding: 1.1rem 1.3rem;
-        background: var(--ink-2);
-        border: 1px solid var(--brass-soft);
-        color: var(--paper);
-        text-decoration: none;
-        transition: border-color 0.15s, background 0.15s;
+      .feature-name {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: clamp(2rem, 8vw, 2.5rem);
+        font-weight: 800;
+        font-stretch: 118%;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
       }
-      a.card:hover,
-      a.card:focus-visible {
-        border-color: var(--brass);
-        background: rgba(210, 161, 76, 0.08);
+      .feature-name .mark {
+        width: 16px;
+        height: 16px;
       }
-      a.card .name {
-        font-family: 'Fraunces', Georgia, serif;
-        font-size: 1.25rem;
-        color: var(--brass);
+      .feature-name a {
+        transition: color 0.15s;
       }
-      a.card .desc {
-        display: block;
-        margin-top: 0.35rem;
-        font-size: 0.85rem;
-        letter-spacing: 0.04em;
-        color: var(--paper-dim);
+      .feature-name a:hover,
+      .feature-name a:focus-visible {
+        color: var(--accent); /* 4,8:1 sobre surface */
       }
-      a.card .src {
-        display: block;
-        margin-top: 0.5rem;
-        font-size: 0.75rem;
-        letter-spacing: 0.04em;
-        color: var(--paper-dim);
+      .feature-desc {
+        margin: 0;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        color: var(--text-dim);
       }
-      h2 {
-        margin: 2.2rem 0 0;
-        width: 100%;
-        max-width: 34rem;
-        font-family: 'Fraunces', Georgia, serif;
-        font-weight: 400;
+      .chips {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.625rem;
+      }
+      .chips a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 1.125rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        font-stretch: 112%;
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+      .chips a:hover,
+      .chips a:focus-visible {
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.08); /* texto 9,6:1 */
+      }
+      .feature-figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        padding: 1.25rem;
+        border-left: 1.5px solid var(--line);
+      }
+      .feature-figure figcaption {
+        font-family: var(--serif);
         font-style: italic;
-        font-size: 1.05rem;
-        color: #9d804a;
+        font-size: 1.125rem;
+        line-height: 1.3;
+        color: var(--text-dim);
       }
-      h2:first-of-type {
-        margin-top: 0;
+
+      /* Lámina II: tarjetas-enlace con captura. */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+        gap: 1.75rem;
+      }
+      .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem 1.25rem 1.75rem;
+        background-color: var(--surface);
+        border: 1.5px solid var(--line);
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+      /* Tinte opaco (surface + accent al 8 %): un rgba suelto dejaría ver la cuadrícula. */
+      .card:hover,
+      .card:focus-visible {
+        border-color: var(--accent);
+        background-color: color-mix(in srgb, var(--accent) 8%, var(--surface)); /* texto 9,6 · dim 5,8 */
+      }
+      .card .name {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0 0.5rem;
+        font-size: clamp(1.5rem, 6vw, 1.75rem);
+        font-weight: 800;
+        font-stretch: 115%;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+      .card .desc {
+        padding: 0 0.5rem;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      /* Fuera del atlas: webs ajenas, borde discontinuo y sin superficie. */
+      .ext {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1.375rem;
+        padding: 1.25rem 1.375rem;
+        border: 1.5px dashed var(--line);
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+      .ext:hover,
+      .ext:focus-visible {
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.08); /* dim 5,9 sobre meridiano */
+      }
+      .motif {
+        flex: 0 0 8rem;
+        height: 5rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+      .motif svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+      }
+      .m-axis {
+        stroke: var(--line-soft);
+      }
+      .m-accent {
+        stroke: var(--accent);
+      }
+      .m-sky {
+        stroke: var(--sky);
+      }
+      .m-solid {
+        fill: var(--bg);
+        stroke: var(--text);
+      }
+      .m-face {
+        fill: rgba(var(--accent-rgb), 0.3);
+        stroke: var(--accent);
+      }
+      .m-edge {
+        stroke: var(--text);
+      }
+      .ext-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        min-width: 0;
+      }
+      .ext .name {
+        font-size: 1.375rem;
+        font-weight: 800;
+        font-stretch: 112%;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .ext .arrow {
+        color: var(--accent);
+      }
+      .ext .desc {
+        font-size: 0.9375rem;
+        color: var(--text-dim);
+      }
+      .ext .src {
+        font-family: var(--serif);
+        font-style: italic;
+        color: var(--text-dim);
+      }
+
+      /* Una columna: la figura pasa debajo del texto y el filete de arriba. */
+      @media (max-width: 860px) {
+        .feature {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .feature-figure {
+          border-left: 0;
+          border-top: 1.5px solid var(--line);
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 2.5rem 1rem 4rem;
+        }
+        main {
+          gap: 3rem;
+        }
+        h1 .accent {
+          font-size: 1.875rem;
+        }
+        .feature-body {
+          padding: 1.5rem 1.25rem;
+        }
+        .ext {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+        .motif {
+          flex-basis: auto;
+          width: 8rem;
+        }
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Ekain <span class="accent">·</span> Juegos <span class="accent">y</span> utilidades</h1>
-      <p class="sub">— ekain.amutxastegi.com —</p>
-      <h2>Juegos</h2>
-      <ul>
-        <li>
-          <a class="card" href="/geojuegos/">
-            <span class="name">Geojuegos</span>
-            <span class="desc">Adivina países por su silueta, su bandera o viajando de país en país.</span>
-          </a>
-        </li>
-      </ul>
-      <h2>Utilidades</h2>
-      <ul>
-        <li>
-          <a class="card" href="/flagmaps/">
-            <span class="name">Atlas de Banderas</span>
-            <span class="desc">Mapa interactivo: pinta países con su bandera y compara superficie, población y densidad.</span>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="/orbitas/">
-            <span class="name">Órbitas que suenan</span>
-            <span class="desc">Escucha 30 sistemas planetarios reales: cada planeta toca una nota al completar su órbita.</span>
-          </a>
-        </li>
-        <!-- Nuevas entradas: añadir un <li> como el de arriba en su sección. -->
-      </ul>
-      <h2>Utilidades externas</h2>
-      <ul>
-        <li>
-          <a class="card" href="https://graphtoy.com/" rel="external">
-            <span class="name">Graphtoy <span aria-hidden="true">↗</span></span>
-            <span class="desc">Dibuja hasta seis funciones f(x,t) a la vez y anímalas variando t.</span>
-            <span class="src">graphtoy.com · en inglés</span>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="https://polyhedra.tessera.li/" rel="external">
-            <span class="name">Polyhedra Viewer <span aria-hidden="true">↗</span></span>
-            <span class="desc">Explora sólidos platónicos, arquimedianos y de Johnson, y transfórmalos unos en otros.</span>
-            <span class="src">polyhedra.tessera.li · en inglés</span>
-          </a>
-        </li>
-        <!-- Externas: rel="external", flecha ↗ en .name y dominio + idioma en .src. -->
-      </ul>
+      <header class="masthead">
+        <div class="brand">
+          <p class="sub">— ekain.amutxastegi.com —</p>
+          <h1>Ekain <span class="accent">juegos y utilidades</span></h1>
+        </div>
+        <div class="legend">
+          <p class="legend-title">Leyenda</p>
+          <ul>
+            <li><span class="mark mark-games" aria-hidden="true"></span>Juegos</li>
+            <li><span class="mark mark-tools" aria-hidden="true"></span>Utilidades</li>
+            <li><span class="mark mark-ext" aria-hidden="true"></span>Fuera del atlas: otras webs</li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="plate" aria-labelledby="lamina-juegos">
+        <h2 id="lamina-juegos">Lámina I · Juegos</h2>
+        <div class="feature">
+          <div class="feature-body">
+            <h3 class="feature-name">
+              <span class="mark mark-games" aria-hidden="true"></span>
+              <a href="/geojuegos/">Geojuegos</a>
+            </h3>
+            <p class="feature-desc">Adivina países por su silueta, su bandera o viajando de país en país.</p>
+            <ul class="chips" aria-label="Juegos de Geojuegos">
+              <li><a href="/geojuegos/siluetas/">Siluetas</a></li>
+              <li><a href="/geojuegos/banderas/">Banderas</a></li>
+              <li><a href="/geojuegos/viaje/">Viaje</a></li>
+              <!-- Nuevo geojuego: añadir aquí su <li> con el enlace a su subpágina. -->
+            </ul>
+          </div>
+          <figure class="feature-figure">
+            <span class="shot">
+              <img
+                src="img/viaje.webp"
+                width="960"
+                height="480"
+                alt="Mapa de una partida de Viaje: Bosnia y Herzegovina en verde como origen, Serbia en coral apagado como primer paso y Ucrania en coral como destino."
+              />
+            </span>
+            <figcaption>Viaje: de Bosnia y Herzegovina a Ucrania, país a país.</figcaption>
+          </figure>
+        </div>
+        <!-- Juego aparte (fuera de Geojuegos): añadir debajo un <ul class="cards"> con un <li>
+             como los de la Lámina II, con .mark-games en lugar de .mark-tools. -->
+      </section>
+
+      <section class="plate" aria-labelledby="lamina-utilidades">
+        <h2 id="lamina-utilidades">Lámina II · Utilidades</h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="/flagmaps/">
+              <span class="shot">
+                <img
+                  src="img/flagmaps.webp"
+                  width="960"
+                  height="480"
+                  loading="lazy"
+                  alt="Mapamundi del Atlas de Banderas en proyección Equal Earth, con las fronteras de todos los países."
+                />
+              </span>
+              <span class="name"><span class="mark mark-tools" aria-hidden="true"></span>Atlas de Banderas</span>
+              <span class="desc">Mapa interactivo: pinta países con su bandera y compara superficie, población y densidad.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="/orbitas/">
+              <span class="shot">
+                <img
+                  src="img/orbitas.webp"
+                  width="960"
+                  height="480"
+                  loading="lazy"
+                  alt="Los tres planetas de YZ Ceti girando alrededor de su estrella, cada uno en su órbita y con su estela de color."
+                />
+              </span>
+              <span class="name"><span class="mark mark-tools" aria-hidden="true"></span>Órbitas que suenan</span>
+              <span class="desc">Escucha 30 sistemas planetarios reales: cada planeta toca una nota al completar su órbita.</span>
+            </a>
+          </li>
+          <!-- Nuevas entradas: añadir un <li> como los de arriba. Captura de 960×480 en img/
+               (.webp), con width/height reales, alt descriptivo y loading="lazy". -->
+        </ul>
+      </section>
+
+      <section class="plate" aria-labelledby="fuera-del-atlas">
+        <h2 id="fuera-del-atlas">Fuera del atlas · Otras webs</h2>
+        <ul class="cards">
+          <li>
+            <a class="ext" href="https://graphtoy.com/" rel="external">
+              <span class="motif">
+                <svg viewBox="0 0 160 100" aria-hidden="true">
+                  <path class="m-axis" d="M0,50 L160,50 M80,0 L80,100" stroke-width="1" />
+                  <path class="m-accent" d="M0,50 Q20,14 40,50 T80,50 T120,50 T160,50" stroke-width="2" />
+                  <path class="m-sky" d="M0,72 Q26.7,36 53.3,72 T106.7,72 T160,72" stroke-width="2" />
+                </svg>
+              </span>
+              <span class="ext-text">
+                <span class="name">Graphtoy&nbsp;<span class="arrow" aria-hidden="true">↗</span></span>
+                <span class="desc">Dibuja hasta seis funciones f(x,t) a la vez y anímalas variando t.</span>
+                <span class="src">graphtoy.com · en inglés</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="ext" href="https://polyhedra.tessera.li/" rel="external">
+              <span class="motif">
+                <svg viewBox="0 0 160 100" aria-hidden="true">
+                  <polygon class="m-solid" points="80,6 118.1,28 118.1,72 80,94 41.9,72 41.9,28" stroke-width="1.5" />
+                  <polygon class="m-face" points="80,28 99.05,61 60.95,61" stroke-width="1.5" />
+                  <path
+                    class="m-edge"
+                    d="M80,28 L80,6 M80,28 L41.9,28 M80,28 L118.1,28 M99.05,61 L118.1,28 M99.05,61 L118.1,72 M99.05,61 L80,94 M60.95,61 L41.9,28 M60.95,61 L41.9,72 M60.95,61 L80,94"
+                    stroke-width="1"
+                  />
+                </svg>
+              </span>
+              <span class="ext-text">
+                <span class="name">Polyhedra Viewer&nbsp;<span class="arrow" aria-hidden="true">↗</span></span>
+                <span class="desc">Explora sólidos platónicos, arquimedianos y de Johnson, y transfórmalos unos en otros.</span>
+                <span class="src">polyhedra.tessera.li · en inglés</span>
+              </span>
+            </a>
+          </li>
+          <!-- Externas: <li> como los de arriba, con rel="external", flecha ↗ (aria-hidden, unida con &nbsp;) en .name,
+               dominio + idioma en .src y, en lugar de captura, un motivo SVG aria-hidden en .motif. -->
+        </ul>
+      </section>
     </main>
   </body>
 </html>
