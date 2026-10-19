@@ -96,6 +96,13 @@
         letter-spacing: 0.04em;
         color: var(--paper-dim);
       }
+      a.card .src {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        color: var(--paper-dim);
+      }
       h2 {
         margin: 2.2rem 0 0;
         width: 100%;
@@ -139,6 +146,24 @@
           </a>
         </li>
         <!-- Nuevas entradas: añadir un <li> como el de arriba en su sección. -->
+      </ul>
+      <h2>Utilidades externas</h2>
+      <ul>
+        <li>
+          <a class="card" href="https://graphtoy.com/" rel="external">
+            <span class="name">Graphtoy <span aria-hidden="true">↗</span></span>
+            <span class="desc">Dibuja hasta seis funciones f(x,t) a la vez y anímalas variando t.</span>
+            <span class="src">graphtoy.com · en inglés</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://polyhedra.tessera.li/" rel="external">
+            <span class="name">Polyhedra Viewer <span aria-hidden="true">↗</span></span>
+            <span class="desc">Explora sólidos platónicos, arquimedianos y de Johnson, y transfórmalos unos en otros.</span>
+            <span class="src">polyhedra.tessera.li · en inglés</span>
+          </a>
+        </li>
+        <!-- Externas: rel="external", flecha ↗ en .name y dominio + idioma en .src. -->
       </ul>
     </main>
   </body>
