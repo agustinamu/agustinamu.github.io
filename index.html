@@ -306,6 +306,7 @@
         background-color: color-mix(in srgb, var(--accent) 8%, var(--surface)); /* texto 9,6 · dim 5,8 */
       }
       .card .name {
+        margin: 0;
         display: flex;
         align-items: center;
         gap: 0.75rem;
@@ -376,6 +377,7 @@
         min-width: 0;
       }
       .ext .name {
+        margin: 0;
         font-size: 1.375rem;
         font-weight: 800;
         font-stretch: 112%;
@@ -437,7 +439,9 @@
           <p class="sub">— ekain.amutxastegi.com —</p>
           <h1>Ekain <span class="accent">juegos y utilidades</span></h1>
         </div>
-        <div class="legend">
+        <!-- La leyenda solo explica las marcas, que son aria-hidden; la categoría de cada
+             entrada ya la da el h2 de su lámina. Leída, sería una lista de palabras sueltas. -->
+        <div class="legend" aria-hidden="true">
           <p class="legend-title">Leyenda</p>
           <ul>
             <li><span class="mark mark-games" aria-hidden="true"></span>Juegos</li>
@@ -493,7 +497,7 @@
                   alt=""
                 />
               </span>
-              <span class="name"><span class="mark mark-tools" aria-hidden="true"></span>Atlas de Banderas</span>
+              <h3 class="name"><span class="mark mark-tools" aria-hidden="true"></span>Atlas de Banderas</h3>
               <span class="desc">Mapa interactivo: pinta países con su bandera y compara superficie, población y densidad.</span>
             </a>
           </li>
@@ -508,7 +512,7 @@
                   alt=""
                 />
               </span>
-              <span class="name"><span class="mark mark-tools" aria-hidden="true"></span>Órbitas que suenan</span>
+              <h3 class="name"><span class="mark mark-tools" aria-hidden="true"></span>Órbitas que suenan</h3>
               <span class="desc">Escucha 30 sistemas planetarios reales: cada planeta toca una nota al completar su órbita.</span>
             </a>
           </li>
@@ -530,11 +534,11 @@
                   <path class="m-sky" d="M0,72 Q26.7,36 53.3,72 T106.7,72 T160,72" stroke-width="2" />
                 </svg>
               </span>
-              <span class="ext-text">
-                <span class="name">Graphtoy&nbsp;<span class="arrow" aria-hidden="true">↗</span></span>
+              <div class="ext-text">
+                <h3 class="name">Graphtoy&nbsp;<span class="arrow" aria-hidden="true">↗</span></h3>
                 <span class="desc">Dibuja hasta seis funciones f(x,t) a la vez y anímalas variando t.</span>
                 <span class="src">graphtoy.com · en inglés</span>
-              </span>
+              </div>
             </a>
           </li>
           <li>
@@ -550,11 +554,11 @@
                   />
                 </svg>
               </span>
-              <span class="ext-text">
-                <span class="name">Polyhedra Viewer&nbsp;<span class="arrow" aria-hidden="true">↗</span></span>
+              <div class="ext-text">
+                <h3 class="name">Polyhedra Viewer&nbsp;<span class="arrow" aria-hidden="true">↗</span></h3>
                 <span class="desc">Explora sólidos platónicos, arquimedianos y de Johnson, y transfórmalos unos en otros.</span>
                 <span class="src">polyhedra.tessera.li · en inglés</span>
-              </span>
+              </div>
             </a>
           </li>
           <!-- Externas: <li> como los de arriba, con rel="external", flecha ↗ (aria-hidden, unida con &nbsp;) en .name,
