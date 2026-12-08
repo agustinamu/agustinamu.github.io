@@ -4,17 +4,77 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ekain · Juegos y utilidades</title>
+    <meta
+      name="description"
+      content="Juegos y utilidades para aprender geografía, banderas y el cielo jugando: Geojuegos, Atlas de Banderas y Órbitas que suenan. Gratis, en el navegador."
+    />
+    <link rel="canonical" href="https://ekain.amutxastegi.com/" />
+    <meta name="theme-color" content="#1e2925" />
+    <!-- Open Graph / Twitter: previsualización al compartir el enlace. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ekain.amutxastegi.com/" />
+    <meta property="og:title" content="Ekain · Juegos y utilidades" />
+    <meta
+      property="og:description"
+      content="Juegos y utilidades para aprender geografía, banderas y el cielo jugando: Geojuegos, Atlas de Banderas y Órbitas que suenan."
+    />
+    <meta property="og:site_name" content="Ekain" />
+    <meta property="og:image" content="https://ekain.amutxastegi.com/img/og.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Portada de Ekain, juegos y utilidades: cabecera con el título sobre la pizarra verde y el mapa de una partida de Viaje."
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Instrument+Serif:ital@1&amp;display=swap"
-      rel="stylesheet"
-    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fuentes auto-hospedadas en fonts/ (los woff2 variables de Google Fonts, licencia OFL al lado).
+         Archivo se precarga: es la del h1, que es el LCP. -->
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      /* Fuentes: mismas reglas que sirve Google (rangos de peso/ancho y unicode-range), con
+         los woff2 copiados a fonts/. Iguales que en orbitas. */
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 400 900;
+        font-stretch: 100% 125%;
+        font-display: swap;
+        src: url('/fonts/archivo-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 400 900;
+        font-stretch: 100% 125%;
+        font-display: swap;
+        src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/instrument-serif-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
       /* Estilo «pizarra cartográfica» (guía de estilo en el repo privado ekain-docs): tokens por rol, mismos
          nombres y valores en los cuatro repos; aquí solo los que usa la portada. */
       :root {
@@ -76,6 +136,10 @@
 
       /* —— Cabecera: marca y leyenda —— */
       .masthead {
+        /* Fuera de <main> (para ser landmark banner): replica su centrado y
+           el hueco que antes daba el gap de main. */
+        max-width: 68.75rem;
+        margin: 0 auto 4rem;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -202,6 +266,12 @@
         width: 100%;
         height: auto;
       }
+      a.shot {
+        transition: border-color 0.15s;
+      }
+      a.shot:hover {
+        border-color: var(--accent);
+      }
 
       /* Lámina I: juego destacado con sus subpáginas en pastillas. */
       .feature {
@@ -231,7 +301,12 @@
         width: 16px;
         height: 16px;
       }
+      /* Subrayado suave: sin él, en táctil (sin hover) el título no se distingue de un rótulo. */
       .feature-name a {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.15em;
+        text-decoration-color: rgba(var(--accent-rgb), 0.55);
         transition: color 0.15s;
       }
       .feature-name a:hover,
@@ -414,6 +489,9 @@
         main {
           gap: 3rem;
         }
+        .masthead {
+          margin-bottom: 3rem;
+        }
         h1 .accent {
           font-size: 1.875rem;
         }
@@ -441,24 +519,24 @@
     </style>
   </head>
   <body>
-    <main>
-      <header class="masthead">
-        <div class="brand">
-          <p class="sub">—&nbsp;ekain.amutxastegi.com&nbsp;—</p>
-          <h1>Ekain <span class="accent">juegos y utilidades</span></h1>
-        </div>
-        <!-- La leyenda solo explica las marcas, que son aria-hidden; la categoría de cada
-             entrada ya la da el h2 de su lámina. Leída, sería una lista de palabras sueltas. -->
-        <div class="legend" aria-hidden="true">
-          <p class="legend-title">Leyenda</p>
-          <ul>
-            <li><span class="mark mark-games" aria-hidden="true"></span>Juegos</li>
-            <li><span class="mark mark-tools" aria-hidden="true"></span>Utilidades</li>
-            <li><span class="mark mark-ext" aria-hidden="true"></span>Fuera del atlas: otras webs</li>
-          </ul>
-        </div>
-      </header>
+    <header class="masthead">
+      <div class="brand">
+        <p class="sub">—&nbsp;ekain.amutxastegi.com&nbsp;—</p>
+        <h1>Ekain <span class="accent">juegos y utilidades</span></h1>
+      </div>
+      <!-- La leyenda solo explica las marcas, que son aria-hidden; la categoría de cada
+           entrada ya la da el h2 de su lámina. Leída, sería una lista de palabras sueltas. -->
+      <div class="legend" aria-hidden="true">
+        <p class="legend-title">Leyenda</p>
+        <ul>
+          <li><span class="mark mark-games" aria-hidden="true"></span>Juegos</li>
+          <li><span class="mark mark-tools" aria-hidden="true"></span>Utilidades</li>
+          <li><span class="mark mark-ext" aria-hidden="true"></span>Fuera del atlas: otras webs</li>
+        </ul>
+      </div>
+    </header>
 
+    <main>
       <section class="plate" aria-labelledby="lamina-juegos">
         <h2 id="lamina-juegos">Lámina I · Juegos</h2>
         <div class="feature">
@@ -468,22 +546,25 @@
               <a href="/geojuegos/">Geojuegos</a>
             </h3>
             <p class="feature-desc">Adivina países por su silueta, su bandera o viajando de país en país.</p>
-            <ul class="chips" aria-label="Juegos de Geojuegos">
+            <ul class="chips" role="list" aria-label="Juegos de Geojuegos">
               <li><a href="/geojuegos/siluetas/">Siluetas</a></li>
               <li><a href="/geojuegos/banderas/">Banderas</a></li>
               <li><a href="/geojuegos/viaje/">Viaje</a></li>
-              <!-- Nuevo geojuego: añadir aquí su <li> con el enlace a su subpágina. -->
+              <!-- Nuevo geojuego: añadir aquí su <li> con el enlace a su subpágina, y su URL a sitemap.xml. -->
             </ul>
           </div>
           <figure class="feature-figure">
-            <span class="shot">
+            <!-- Enlace a Viaje para ratón y táctil. tabindex="-1" porque con teclado ya está la
+                 pastilla «Viaje»; sin aria-hidden para que el alt siga llegando al lector. -->
+            <a class="shot" href="/geojuegos/viaje/" tabindex="-1">
               <img
                 src="img/viaje.webp"
                 width="960"
                 height="480"
+                fetchpriority="high"
                 alt="Mapa de una partida de Viaje: Bosnia y Herzegovina en verde como origen, Serbia en coral apagado como primer paso y Ucrania en coral como destino."
               />
-            </span>
+            </a>
             <figcaption>Viaje: de Bosnia y Herzegovina a Ucrania, país a país.</figcaption>
           </figure>
         </div>
@@ -493,7 +574,7 @@
 
       <section class="plate" aria-labelledby="lamina-utilidades">
         <h2 id="lamina-utilidades">Lámina II · Utilidades</h2>
-        <ul class="cards">
+        <ul class="cards" role="list">
           <li>
             <a class="card" href="/flagmaps/">
               <span class="shot">
@@ -532,7 +613,7 @@
 
       <section class="plate" aria-labelledby="fuera-del-atlas">
         <h2 id="fuera-del-atlas">Fuera del atlas · Otras webs</h2>
-        <ul class="cards">
+        <ul class="cards" role="list">
           <li>
             <a class="ext" href="https://graphtoy.com/" rel="external">
               <span class="motif">
@@ -543,7 +624,7 @@
                 </svg>
               </span>
               <div class="ext-text">
-                <h3 class="name">Graphtoy&nbsp;<span class="arrow" aria-hidden="true">↗</span></h3>
+                <h3 class="name" lang="en">Graphtoy&nbsp;<span class="arrow" aria-hidden="true">↗</span></h3>
                 <span class="desc">Dibuja hasta seis funciones f(x,t) a la vez y anímalas variando t.</span>
                 <span class="src">graphtoy.com · en inglés</span>
               </div>
@@ -563,7 +644,7 @@
                 </svg>
               </span>
               <div class="ext-text">
-                <h3 class="name">Polyhedra Viewer&nbsp;<span class="arrow" aria-hidden="true">↗</span></h3>
+                <h3 class="name" lang="en">Polyhedra Viewer&nbsp;<span class="arrow" aria-hidden="true">↗</span></h3>
                 <span class="desc">Explora sólidos platónicos, arquimedianos y de Johnson, y transfórmalos unos en otros.</span>
                 <span class="src">polyhedra.tessera.li · en inglés</span>
               </div>

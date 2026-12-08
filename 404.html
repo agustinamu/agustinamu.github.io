@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página no encontrada · Ekain</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1e2925" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>"
+    />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Página de error de todo el dominio: mismos tokens y tipografía que la portada (index.html).
+         Rutas absolutas (/fonts/, /) porque se sirve en cualquier URL. */
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 400 900;
+        font-stretch: 100% 125%;
+        font-display: swap;
+        src: url('/fonts/archivo-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #1e2925;
+        --text: #f1efe6;
+        --text-dim: #b7bdb3;
+        --line: #b7bdb3;
+        --accent: #e8866b;
+        --accent-rgb: 232, 134, 107;
+        --sans: 'Archivo', system-ui, sans-serif;
+        --serif: 'Instrument Serif', Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 4rem 1.5rem 6rem;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(rgba(241, 239, 230, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(241, 239, 230, 0.06) 1px, transparent 1px);
+        background-size: 96px 96px;
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 68.75rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .sub {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        font-stretch: 112%;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(3rem, 12vw, 6rem);
+        font-weight: 900;
+        font-stretch: 125%;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+      }
+      h1 .accent {
+        display: block;
+        margin-top: 0.5rem;
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        font-stretch: normal;
+        font-size: 2.25rem;
+        line-height: 1.2;
+        letter-spacing: 0;
+        color: var(--accent);
+      }
+      p {
+        margin: 0;
+        max-width: 40rem;
+        font-size: 1.0625rem;
+        color: var(--text-dim);
+      }
+      .back {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 1.125rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+        font-weight: 600;
+        font-stretch: 112%;
+        text-decoration: none;
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+      .back:hover,
+      .back:focus-visible {
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.08);
+      }
+      .back:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 2.5rem 1rem 4rem;
+        }
+        h1 .accent {
+          font-size: 1.875rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="sub">—&nbsp;Error 404&nbsp;—</p>
+      <h1>Fuera del mapa <span class="accent">esta página no existe</span></h1>
+      <p>La dirección no lleva a ninguna lámina del atlas. Puede que la página haya cambiado de sitio o que el enlace esté mal escrito.</p>
+      <a class="back" href="/">Volver a la portada</a>
+    </main>
+  </body>
+</html>
