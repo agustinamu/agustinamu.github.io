@@ -1,2 +1,4 @@
 .playwright-mcp/
 *.png
+# Excepción: iOS solo acepta PNG para el icono de pantalla de inicio.
+!/apple-touch-icon.png
